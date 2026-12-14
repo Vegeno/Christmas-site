@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- The character set and viewport tags make the page display correctly on phones -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Joy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+
+  <!-- 1. HERO: title, message and countdown -->
+  <section id="hero">
+    <h1>Merry Christmas!</h1>
+    <p>Wishing you warmth, joy and good company this season.</p>
+    <p id="countdown">Loading countdown...</p>
+  </section>
+
+  <!-- 2. SANTA FACTS -->
+  <section id="santa">
+    <h2>The Story of Saint Nicholas</h2>
+    <p>
+      Saint Nicholas was a bishop in Myra, in what is now Turkey, during the
+      3rd and 4th centuries. He became known for secretly giving gifts to
+      people in need, and his feast day is December 6.
+    </p>
+    <h3>Sources</h3>
+    <ul>
+      <!-- Add your real sources here -->
+      <li>Source 1: add title and link</li>
+      <li>Source 2: add title and link</li>
+    </ul>
+  </section>
+
+  <!-- 3. NIGERIAN CHRISTMAS -->
+  <section id="nigeria">
+    <h2>Christmas in Nigeria</h2>
+    <p>
+      Christmas in Nigeria is a time for family, new clothes, church carol
+      services and big shared meals. Jollof rice, fried rice, chicken, puff-puff
+      and chin chin are on many tables, and families travel home to be together.
+    </p>
+  </section>
+
+  <!-- 4. GIFT IDEAS -->
+  <section id="gifts">
+    <h2>Gift Ideas</h2>
+    <div class="card">
+      <h3>Gift idea 1</h3>
+      <p>Short description of the gift.</p>
+      <a href="https://www.jumia.com.ng" target="_blank">Shop on Jumia</a>
+    </div>
+    <div class="card">
+      <h3>Gift idea 2</h3>
+      <p>Short description of the gift.</p>
+      <a href="https://www.konga.com" target="_blank">Shop on Konga</a>
+    </div>
+  </section>
+
+  <!-- 5. QUIZ -->
+  <section id="quiz">
+    <h2>Find Your Gift</h2>
+    <form id="quiz-form">
+      <fieldset>
+        <legend>1. Who are you shopping for?</legend>
+        <label><input type="radio" name="q1" value="family" required> Family</label><br>
+        <label><input type="radio" name="q1" value="friend"> A friend</label><br>
+        <label><input type="radio" name="q1" value="child"> A child</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. What is your budget?</legend>
+        <label><input type="radio" name="q2" value="low" required> Low</label><br>
+        <label><input type="radio" name="q2" value="mid"> Medium</label><br>
+        <label><input type="radio" name="q2" value="high"> High</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. What do they enjoy?</legend>
+        <label><input type="radio" name="q3" value="cozy" required> Staying cozy</label><br>
+        <label><input type="radio" name="q3" value="tech"> Gadgets</label><br>
+        <label><input type="radio" name="q3" value="style"> Fashion</label>
+      </fieldset>
+
+      <button type="submit">See my gift idea</button>
+    </form>
+    <p id="quiz-result"></p>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>
