@@ -101,6 +101,37 @@ h2 {
   text-align: center;
 }
 
+/* GREETING: the name box and button */
+#greeting {
+  text-align: center;
+}
+
+#greeting input {
+  width: 100%;
+  max-width: 300px;
+  padding: 10px;
+  font-size: 1rem;
+  border: 2px solid var(--green);
+  border-radius: 6px;
+}
+
+#greeting button {
+  display: block;
+  margin: 12px auto 0;
+  padding: 10px 20px;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#greeting-output {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
 /* Larger screens: bigger title */
 @media (min-width: 768px) {
   #hero h1 {
