@@ -15,11 +15,10 @@ document.querySelectorAll(".card a").forEach(function (link) {
   });
 });
 
-// 2. Quiz completion: this runs only when the form passes validation,
-// because the browser doesn't fire "submit" if a question is unanswered
-const quizForm = document.getElementById("quiz-form");
-quizForm.addEventListener("submit", function () {
-  const answers = new FormData(quizForm);
+// 2. Quiz completion: runs only when the form passes validation
+const trackedQuizForm = document.getElementById("quiz-form");
+trackedQuizForm.addEventListener("submit", function () {
+  const answers = new FormData(trackedQuizForm);
   track("quiz_complete", {
     who: answers.get("q1"),
     budget: answers.get("q2"),
@@ -27,8 +26,7 @@ quizForm.addEventListener("submit", function () {
   });
 });
 
-// 3. Section views: records each section the visitor actually sees
-// (at least half of it on screen)
+// 3. Section views: records each section once when at least half of it is on screen
 const seenSections = new Set();
 const observer = new IntersectionObserver(function (entries) {
   entries.forEach(function (entry) {
