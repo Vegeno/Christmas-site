@@ -86,3 +86,31 @@ quizForm.addEventListener("submit", function (event) {
 
   // Later: this is where the quiz_complete tracking event will be sent
 });
+
+// ---------- PERSONAL GREETING ----------
+
+// If the link has ?to=Ada, show "Merry Christmas, Ada!" in the heading
+const heroTitle = document.getElementById("hero-title");
+const params = new URLSearchParams(window.location.search);
+const friendName = (params.get("to") || "").trim().slice(0, 30);
+if (friendName) {
+  // textContent (not innerHTML) stops typed text from being treated as code
+  heroTitle.textContent = `Merry Christmas, ${friendName}!`;
+}
+
+// When someone types a name, build their personal link
+const greetingForm = document.getElementById("greeting-form");
+const greetingOutput = document.getElementById("greeting-output");
+
+greetingForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const name = document.getElementById("greeting-name").value.trim().slice(0, 30);
+  if (!name) {
+    greetingOutput.textContent = "Type a name first.";
+    return;
+  }
+  // The site address without any existing ?parameters, plus ?to=Name
+  const siteAddress = window.location.href.split("?")[0];
+  greetingOutput.textContent = `${siteAddress}?to=${encodeURIComponent(name)}`;
+  // Later: this is where the greeting_create tracking event will be sent
+});
