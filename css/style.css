@@ -1,0 +1,109 @@
+/* Colors. Change them here and the whole site updates. */
+:root {
+  --red: #b3261e;
+  --green: #1b5e20;
+  --gold: #d4a017;
+  --white: #fffaf0;
+  --dark: #2b2b2b;
+}
+
+/* Makes padding and borders count toward an element's width, so boxes don't overflow */
+* {
+  box-sizing: border-box;
+}
+
+/* Base styles for the whole page. These are for phones first. */
+body {
+  margin: 0;
+  font-family: Georgia, "Segoe UI", sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* Every section gets the same inner spacing and is centered */
+section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+/* HERO: the full-width red banner at the top */
+#hero {
+  max-width: none;
+  background: var(--red);
+  color: var(--white);
+  text-align: center;
+  border-bottom: 6px solid var(--gold);
+}
+
+#hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+#countdown {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+/* Section headings */
+h2 {
+  color: var(--red);
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 6px;
+}
+
+/* SANTA and NIGERIA: normal text, nothing extra needed */
+#santa li,
+#santa a {
+  overflow-wrap: anywhere;
+}
+
+/* GIFTS: cards sit side by side when there is room, and stack on phones */
+#gifts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+#gifts h2 {
+  width: 100%;
+}
+
+.card {
+  flex: 1 1 250px;
+  background: #ffffff;
+  border: 2px solid var(--green);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 16px;
+  background: var(--green);
+  color: var(--white);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.card a:hover {
+  background: var(--red);
+}
+
+/* QUIZ: placeholder styling for now */
+#quiz {
+  text-align: center;
+}
+
+/* Larger screens: bigger title */
+@media (min-width: 768px) {
+  #hero h1 {
+    font-size: 3rem;
+  }
+}
