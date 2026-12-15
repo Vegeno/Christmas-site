@@ -132,6 +132,33 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+/* DRAWERS: the clickable headings that open and close a section */
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Hides the default triangle in some browsers */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Puts a + or - on the right of each heading */
+summary h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+summary h2::after {
+  content: "+";
+  color: var(--gold);
+}
+
+details[open] summary h2::after {
+  content: "−";
+}
+
 /* Larger screens: bigger title */
 @media (min-width: 768px) {
   #hero h1 {
