@@ -43,20 +43,19 @@ setInterval(updateCountdown, 1000);
 
 const quizForm = document.getElementById("quiz-form");
 const quizResult = document.getElementById("quiz-result");
+let quizCompleted = false; // makes sure the tracking event fires only once
 
-// Runs when the visitor clicks the quiz button
-quizForm.addEventListener("submit", function (event) {
-  // Stop the page from reloading, which is the browser's default for forms
-  event.preventDefault();
-
+// Runs every time an answer is picked
+quizForm.addEventListener("change", function () {
   // Read the chosen answer for each question. Each one is null if nothing was picked.
   const answers = new FormData(quizForm);
   const who = answers.get("q1");
   const budget = answers.get("q2");
   const style = answers.get("q3");
 
+  // Wait until all three questions have an answer
   if (!who || !budget || !style) {
-    quizResult.textContent = "Please answer all three questions.";
+    quizResult.textContent = "";
     return;
   }
 
@@ -84,7 +83,13 @@ quizForm.addEventListener("submit", function (event) {
 
   quizResult.textContent = `We suggest ${gift}. ${budgetNote}`;
 
-  // Later: this is where the quiz_complete tracking event will be sent
+  // Tell analytics.js the quiz is finished, but only the first time
+  if (!quizCompleted) {
+    quizCompleted = true;
+    quizForm.dispatchEvent(
+      new CustomEvent("quizcomplete", { detail: { who, budget, style } })
+    );
+  }
 });
 
 // ---------- PERSONAL GREETING ----------
