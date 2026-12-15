@@ -26,13 +26,15 @@
 
   <!-- 1b. PERSONAL GREETING -->
   <section id="greeting">
-    <h2>Send a Christmas Greeting</h2>
+    <details>
+      <summary><h2>Send a Christmas Greeting</h2></summary>
     <p>Type a friend's name to make a personal greeting link for them.</p>
     <form id="greeting-form">
       <input type="text" id="greeting-name" placeholder="Friend's name" maxlength="30" required>
       <button type="submit">Make my link</button>
     </form>
     <p id="greeting-output"></p>
+    </details>
   </section>
 
   <!-- 2. SANTA FACTS -->
@@ -78,7 +80,8 @@
 
   <!-- 5. QUIZ -->
   <section id="quiz">
-    <h2>Find Your Gift</h2>
+    <details>
+      <summary><h2>Find Your Gift</h2></summary>
     <form id="quiz-form">
       <fieldset>
         <legend>1. Who are you shopping for?</legend>
@@ -101,9 +104,10 @@
         <label><input type="radio" name="q3" value="style"> Fashion</label>
       </fieldset>
 
-      <button type="submit">See my gift idea</button>
+
     </form>
     <p id="quiz-result"></p>
+    </details>
   </section>
 
   <script src="js/main.js"></script>
