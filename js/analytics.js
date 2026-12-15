@@ -15,14 +15,13 @@ document.querySelectorAll(".card a").forEach(function (link) {
   });
 });
 
-// 2. Quiz completion: runs only when the form passes validation
+// 2. Quiz completion: main.js sends this event once all three answers are picked
 const trackedQuizForm = document.getElementById("quiz-form");
-trackedQuizForm.addEventListener("submit", function () {
-  const answers = new FormData(trackedQuizForm);
+trackedQuizForm.addEventListener("quizcomplete", function (event) {
   track("quiz_complete", {
-    who: answers.get("q1"),
-    budget: answers.get("q2"),
-    style: answers.get("q3")
+    who: event.detail.who,
+    budget: event.detail.budget,
+    style: event.detail.style
   });
 });
 
