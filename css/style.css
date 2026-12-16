@@ -159,6 +159,72 @@ details[open] summary h2::after {
   content: "−";
 }
 
+/* Makes the hidden attribute work on elements that have their own display rule */
+[hidden] {
+  display: none !important;
+}
+
+/* WISH GENERATOR */
+#wish {
+  text-align: center;
+}
+
+#wish form {
+  display: grid;
+  gap: 8px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+#wish input,
+#wish select {
+  padding: 10px;
+  font-size: 1rem;
+  border: 2px solid var(--green);
+  border-radius: 6px;
+}
+
+#wish-btn {
+  padding: 10px;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#wish blockquote {
+  font-size: 1.15rem;
+  font-style: italic;
+  border-left: 4px solid var(--gold);
+  margin: 16px 0;
+  padding: 8px 14px;
+  text-align: left;
+}
+
+#wish-result a,
+#wish-copy {
+  display: inline-block;
+  margin: 6px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#wish-result a {
+  background: var(--green);
+  color: var(--white);
+}
+
+#wish-copy {
+  background: var(--gold);
+  color: var(--dark);
+}
+
 /* Larger screens: bigger title */
 @media (min-width: 768px) {
   #hero h1 {
