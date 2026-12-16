@@ -119,3 +119,98 @@ greetingForm.addEventListener("submit", function (event) {
   greetingOutput.textContent = `${siteAddress}?to=${encodeURIComponent(name)}`;
   // Later: this is where the greeting_create tracking event will be sent
 });
+
+// ---------- WISH GENERATOR ----------
+
+// Wrapped in a function so its names don't clash with the names above
+(function () {
+  // Your Worker address, with no slash at the end
+  var WISH_API = "https://christmas-site.vees-properties.workers.dev";
+
+  var form = document.querySelector("#wish-form");
+  if (!form) return; // this page has no wish form, so do nothing
+
+  var nameInput = document.querySelector("#wish-name");
+  var toneSelect = document.querySelector("#wish-tone");
+  var button = document.querySelector("#wish-btn");
+  var statusEl = document.querySelector("#wish-status");
+  var resultBox = document.querySelector("#wish-result");
+  var wishText = document.querySelector("#wish-text");
+  var whatsappLink = document.querySelector("#wish-whatsapp");
+  var copyButton = document.querySelector("#wish-copy");
+
+  // Used only if the Worker cannot be reached at all
+  var localBackup = [
+    "Merry Christmas, {name}! May your home be full of joy and your heart full of peace.",
+    "{name}, wishing you love, laughter and good food this Christmas.",
+    "Happy Christmas, {name}! May the new year bring you everything you have been praying for.",
+  ];
+
+  function track(eventName, params) {
+    if (typeof gtag === "function") gtag("event", eventName, params || {});
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    var name = nameInput.value.trim();
+    var tone = toneSelect.value;
+
+    button.disabled = true;
+    statusEl.textContent = "Writing your wish...";
+    resultBox.hidden = true;
+
+    var data;
+    try {
+      var res = await fetch(WISH_API.replace(/\/$/, "") + "/api/wish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, tone: tone }),
+      });
+      data = await res.json();
+      if (!res.ok) {
+        // For example: the name had invalid characters
+        statusEl.textContent = data.error || "Something went wrong. Please try again.";
+        button.disabled = false;
+        return;
+      }
+    } catch (err) {
+      // Worker unreachable: still give the visitor a wish
+      console.warn("Wish service unavailable, using local backup:", err.message);
+      var pick = localBackup[Math.floor(Math.random() * localBackup.length)];
+      data = { wish: pick.split("{name}").join(name), url: null, source: "local" };
+    }
+
+    wishText.textContent = data.wish;
+    resultBox.hidden = false;
+    statusEl.textContent = "";
+    button.disabled = false;
+
+    if (data.url) {
+      whatsappLink.href =
+        "https://wa.me/?text=" + encodeURIComponent("🎄 A Christmas wish for you: " + data.url);
+      whatsappLink.hidden = false;
+      copyButton.hidden = false;
+      copyButton.textContent = "Copy link";
+
+      copyButton.onclick = async function () {
+        try {
+          await navigator.clipboard.writeText(data.url);
+          copyButton.textContent = "Link copied!";
+        } catch (err) {
+          copyButton.textContent = data.url; // show it so they can copy by hand
+        }
+        track("wish_shared", { method: "copy" });
+      };
+      whatsappLink.onclick = function () {
+        track("wish_shared", { method: "whatsapp" });
+      };
+    } else {
+      // No shareable page (database problem or offline): hide the share buttons
+      whatsappLink.hidden = true;
+      copyButton.hidden = true;
+    }
+
+    track("wish_generated", { tone: tone, source: data.source });
+  });
+})();
