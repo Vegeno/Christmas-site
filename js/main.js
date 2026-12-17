@@ -1,10 +1,5 @@
-// ---------- COUNTDOWN ----------
-
-// Find the paragraph that shows the countdown
 const countdownEl = document.getElementById("countdown");
 
-// Work out the next Christmas date.
-// If today is Dec 26 or later, aim for next year's Dec 25.
 function getChristmasDate() {
   const now = new Date();
   const dec26 = new Date(now.getFullYear(), 11, 26); // month 11 = December
@@ -14,13 +9,12 @@ function getChristmasDate() {
   return new Date(now.getFullYear(), 11, 25);
 }
 
-// Update the text on the page with the time left
+
 function updateCountdown() {
   const now = new Date();
   const target = getChristmasDate();
   const diff = target - now; // time left, in milliseconds
 
-  // On Christmas Day the target is already in the past
   if (diff <= 0) {
     countdownEl.textContent = "It's Christmas! Merry Christmas!";
     return;
@@ -35,17 +29,13 @@ function updateCountdown() {
     `${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds until Christmas`;
 }
 
-// Run once straight away, then every 1000 milliseconds (1 second)
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
-// ---------- QUIZ ----------
 
 const quizForm = document.getElementById("quiz-form");
 const quizResult = document.getElementById("quiz-result");
 let quizCompleted = false; // makes sure the tracking event fires only once
 
-// Runs every time an answer is picked
 quizForm.addEventListener("change", function () {
   // Read the chosen answer for each question. Each one is null if nothing was picked.
   const answers = new FormData(quizForm);
@@ -92,33 +82,6 @@ quizForm.addEventListener("change", function () {
   }
 });
 
-// ---------- PERSONAL GREETING ----------
-
-// If the link has ?to=Ada, show "Merry Christmas, Ada!" in the heading
-const heroTitle = document.getElementById("hero-title");
-const params = new URLSearchParams(window.location.search);
-const friendName = (params.get("to") || "").trim().slice(0, 30);
-if (friendName) {
-  // textContent (not innerHTML) stops typed text from being treated as code
-  heroTitle.textContent = `Merry Christmas, ${friendName}!`;
-}
-
-// When someone types a name, build their personal link
-const greetingForm = document.getElementById("greeting-form");
-const greetingOutput = document.getElementById("greeting-output");
-
-greetingForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-  const name = document.getElementById("greeting-name").value.trim().slice(0, 30);
-  if (!name) {
-    greetingOutput.textContent = "Type a name first.";
-    return;
-  }
-  // The site address without any existing ?parameters, plus ?to=Name
-  const siteAddress = window.location.href.split("?")[0];
-  greetingOutput.textContent = `${siteAddress}?to=${encodeURIComponent(name)}`;
-  // Later: this is where the greeting_create tracking event will be sent
-});
 
 // ---------- WISH GENERATOR ----------
 
