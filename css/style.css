@@ -500,6 +500,35 @@ details[open]::details-content {
   transform: translateX(3px);
 }
 
+/*
+============================================================
+   PARAGRAPH SECTION
+============================================================
+*/
+
+#innertxt {
+  text-align: center;
+}
+
+#innertxt fieldset {
+  max-width: 340px;
+  margin: 16px auto;
+  padding: 8px 18px 14px;
+  text-align: left;
+  border: 1.5px solid rgba(179, 38, 30, 0.4);
+  border-radius: 14px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+
+#innertxt legend {
+  padding: 0 8px;
+  font-weight: bold;
+  color: var(--green);
+}
+
 /* ============================================================
    WISH GENERATOR
    ============================================================ */
