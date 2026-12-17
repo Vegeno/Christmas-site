@@ -15,10 +15,22 @@
   --white: #fffaf0;
   --dark: #2b2b2b;
   --display: "Mountains of Christmas", Georgia, "Times New Roman", serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 /* ============================================================
@@ -28,6 +40,7 @@ body {
   margin: 0;
   min-height: 100vh;
   padding-bottom: 48px;
+  overflow-x: hidden;
   font-family: Georgia, "Segoe UI", sans-serif;
   color: var(--dark);
   line-height: 1.65;
@@ -109,7 +122,25 @@ section:not(#hero) {
   /* stitched inner border, like a greeting card */
   outline: 1.5px dashed rgba(212, 160, 23, 0.55);
   outline-offset: -10px;
-  animation: rise 0.7s ease both;
+  animation: rise 0.7s var(--ease-out) both;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    padding 0.35s var(--ease-out);
+}
+
+/* Compact vertical padding when a section's <details> is collapsed */
+section:not(#hero):has(> details:not([open])) {
+  padding-block: 22px;
+}
+
+section:not(#hero):has(> details:not([open])):hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(255, 214, 107, 0.18);
 }
 
 #wish { animation-delay: 0.1s; }
@@ -118,9 +149,10 @@ section:not(#hero) {
 #gifts { animation-delay: 0.4s; }
 #quiz { animation-delay: 0.5s; }
 
+/* Uses individual `translate` property so hover `transform` stays free */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; translate: 0 18px; }
+  to   { opacity: 1; translate: none; }
 }
 
 /* ============================================================
@@ -183,16 +215,41 @@ section:not(#hero) {
   text-shadow:
     0 2px 0 rgba(0, 0, 0, 0.3),
     0 0 26px rgba(255, 214, 107, 0.6);
+  animation: hero-drop 0.8s var(--ease-out) both;
+}
+
+@keyframes hero-drop {
+  from { opacity: 0; translate: 0 -14px; scale: 0.96; }
+  to   { opacity: 1; translate: none; scale: 1; }
 }
 
 #hero h1::before,
 #hero h1::after {
+  display: inline-block;
   font-size: 0.6em;
   vertical-align: middle;
+  transition: transform 0.35s var(--ease-spring);
 }
 
-#hero h1::before { content: "🎄 "; content: "🎄 " / ""; }
-#hero h1::after  { content: " 🎄"; content: " 🎄" / ""; }
+#hero h1::before {
+  content: "🎄";
+  content: "🎄" / "";
+  margin-inline-end: 0.22em;
+}
+
+#hero h1::after {
+  content: "🎄";
+  content: "🎄" / "";
+  margin-inline-start: 0.22em;
+}
+
+#hero h1:hover::before {
+  transform: rotate(-12deg) scale(1.15);
+}
+
+#hero h1:hover::after {
+  transform: rotate(12deg) scale(1.15);
+}
 
 #hero p {
   margin: 0 auto 14px;
@@ -216,10 +273,17 @@ section:not(#hero) {
   border: 1.5px solid rgba(255, 214, 107, 0.7);
   border-radius: 18px;
   box-shadow: 0 0 18px rgba(255, 214, 107, 0.25), inset 0 0 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+#countdown:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: var(--gold-light);
+  box-shadow: 0 6px 24px rgba(255, 214, 107, 0.4), inset 0 0 12px rgba(0, 0, 0, 0.25);
 }
 
 /* ============================================================
-   HEADINGS
+   HEADINGS & COLLAPSIBLE DETAILS SECTIONS
    ============================================================ */
 h2 {
   margin: 0 0 16px;
@@ -228,21 +292,178 @@ h2 {
   font-size: 1.9rem;
   line-height: 1.2;
   color: var(--red);
-  background: linear-gradient(90deg, var(--gold), rgba(212, 160, 23, 0)) bottom / 100% 3px no-repeat;
+  background: linear-gradient(90deg, var(--gold), rgba(212, 160, 23, 0)) left bottom / 100% 3px no-repeat;
+  transition: color 0.25s ease, background-size 0.4s var(--ease-out);
 }
 
 h3 {
   color: var(--green);
 }
 
-#wish h2::before   { content: "💌 "; }
-#santa h2::before  { content: "🎅 "; }
-#nigeria h2::before { content: "🥘 "; }
-#gifts h2::before  { content: "🎁 "; }
-#quiz h2::before   { content: "🧦 "; }
+h2::before {
+  display: inline-block;
+  margin-inline-end: 0.12em;
+  transition: transform 0.35s var(--ease-spring);
+}
 
+section:hover > h2::before {
+  transform: scale(1.14) rotate(-6deg);
+}
+
+#wish h2::before    { content: "💌 "; }
+#santa h2::before   { content: "🎅 "; }
+#nigeria h2::before { content: "🥘 "; }
+#gifts h2::before   { content: "🎁 "; }
+#quiz h2::before    { content: "🧦 "; }
+
+/* Collapsible <details>/<summary> styling (applies to #quiz and any
+   other section wrapped in <details><summary><h2>...</h2></summary>) */
+details {
+  width: 100%;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  border-radius: 12px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-bottom: 0;
+  text-align: left;
+  background-size: 45% 3px;
+  transition:
+    color 0.25s ease,
+    margin-bottom 0.35s var(--ease-out),
+    background-size 0.4s var(--ease-out);
+}
+
+summary:hover h2,
+details[open] summary h2 {
+  background-size: 100% 3px;
+}
+
+summary:hover h2 {
+  color: var(--green);
+}
+
+summary:hover h2::before {
+  transform: scale(1.18) rotate(-8deg);
+}
+
+details[open] summary h2 {
+  margin-bottom: 16px;
+}
+
+details[open] summary h2::before {
+  transform: scale(1.08) rotate(5deg);
+}
+
+summary h2::after {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 1.5em;
+  height: 1.5em;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--white);
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.35s var(--ease-spring),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+summary:hover h2::after {
+  transform: scale(1.12) rotate(90deg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+}
+
+details[open] summary h2::after {
+  content: "−";
+  background: var(--red);
+  transform: rotate(180deg);
+}
+
+details[open] summary:hover h2::after {
+  transform: scale(1.12) rotate(180deg);
+}
+
+/* Smooth expand/collapse transitions for <details> content */
+details::details-content {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.985);
+  transform-origin: top center;
+  transition:
+    opacity 0.35s ease,
+    transform 0.38s var(--ease-out),
+    content-visibility 0.38s allow-discrete;
+}
+
+details[open]::details-content {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@supports (interpolate-size: allow-keywords) {
+  details::details-content {
+    height: 0;
+    padding-inline: 8px;
+    margin-inline: -8px;
+    padding-block: 0;
+    overflow: clip;
+    transition:
+      height 0.4s var(--ease-out),
+      padding-block 0.4s var(--ease-out),
+      opacity 0.35s ease,
+      transform 0.38s var(--ease-out),
+      content-visibility 0.4s allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+    padding-block: 6px;
+  }
+}
+
+/* Graceful open animation fallback for older browsers */
+@supports not selector(::details-content) {
+  details[open] > :not(summary) {
+    animation: details-reveal 0.35s var(--ease-out) both;
+  }
+}
+
+@keyframes details-reveal {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   SANTA & NIGERIA SECTIONS
+   ============================================================ */
 #santa ul {
   padding-left: 1.3em;
+}
+
+#santa li {
+  transition: transform 0.22s var(--ease-out);
+}
+
+#santa li:hover {
+  transform: translateX(4px);
 }
 
 #santa li::marker {
@@ -252,6 +473,31 @@ h3 {
 #santa li,
 #santa a {
   overflow-wrap: anywhere;
+}
+
+#santa a,
+#nigeria a {
+  color: var(--green);
+  font-weight: bold;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--red), var(--gold)) left bottom / 0% 2px no-repeat;
+  padding-bottom: 1px;
+  transition: color 0.25s ease, background-size 0.3s var(--ease-out);
+}
+
+#santa a:hover,
+#nigeria a:hover {
+  color: var(--red);
+  background-size: 100% 2px;
+}
+
+#nigeria h3 {
+  transition: color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+#nigeria h3:hover {
+  color: var(--red);
+  transform: translateX(3px);
 }
 
 /* ============================================================
@@ -286,17 +532,28 @@ h3 {
   background: #fff;
   border: 2px solid var(--green);
   border-radius: 10px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+
+#wish input:hover,
+#wish select:hover {
+  border-color: var(--gold);
 }
 
 #wish input:focus,
 #wish select:focus {
   outline: none;
   border-color: var(--red);
+  transform: translateY(-1px);
   box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.4);
 }
 
 #wish-btn {
+  position: relative;
+  overflow: hidden;
   margin-top: 8px;
   padding: 13px;
   font-size: 1.05rem;
@@ -309,16 +566,33 @@ h3 {
   border-radius: 12px;
   box-shadow: 0 5px 0 #5c0f0a, 0 10px 18px rgba(0, 0, 0, 0.25);
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition:
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 }
 
-#wish-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 0 #5c0f0a, 0 14px 22px rgba(0, 0, 0, 0.3);
+#wish-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+  transform: translateX(-115%);
+  transition: transform 0.6s var(--ease-out);
+  pointer-events: none;
 }
 
-#wish-btn:active {
-  transform: translateY(3px);
+#wish-btn:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 8px 0 #5c0f0a, 0 16px 24px rgba(0, 0, 0, 0.3);
+}
+
+#wish-btn:not(:disabled):hover::after {
+  transform: translateX(115%);
+}
+
+#wish-btn:not(:disabled):active {
+  transform: translateY(3px) scale(0.99);
   box-shadow: 0 2px 0 #5c0f0a, 0 4px 8px rgba(0, 0, 0, 0.25);
 }
 
@@ -333,6 +607,7 @@ h3 {
   margin: 12px 0 0;
   font-weight: bold;
   color: var(--green);
+  transition: opacity 0.25s ease;
 }
 
 /* The generated wish, shown like a framed note */
@@ -346,6 +621,12 @@ h3 {
   background: linear-gradient(135deg, rgba(255, 214, 107, 0.3), rgba(255, 214, 107, 0.1));
   border-left: 5px solid var(--gold);
   border-radius: 6px 14px 14px 6px;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+
+#wish blockquote:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(212, 160, 23, 0.2);
 }
 
 #wish blockquote::before {
@@ -360,11 +641,11 @@ h3 {
 }
 
 #wish-result:not([hidden]) {
-  animation: pop 0.45s ease both;
+  animation: pop 0.45s var(--ease-out) both;
 }
 
 @keyframes pop {
-  from { opacity: 0; transform: scale(0.94); }
+  from { opacity: 0; transform: translateY(10px) scale(0.94); }
   to   { opacity: 1; transform: none; }
 }
 
@@ -383,7 +664,10 @@ h3 {
   border-radius: 10px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
   cursor: pointer;
-  transition: transform 0.15s, filter 0.15s;
+  transition:
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 }
 
 #wish-result a {
@@ -398,8 +682,14 @@ h3 {
 
 #wish-result a:hover,
 #wish-copy:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
   filter: brightness(1.08);
+}
+
+#wish-result a:active,
+#wish-copy:active {
+  transform: translateY(1px) scale(0.98);
 }
 
 /* ============================================================
@@ -408,12 +698,27 @@ h3 {
 #gifts {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 18px;
 }
 
-#gifts h2 {
+#gifts > h2 {
   width: 100%;
   margin-bottom: 4px;
+}
+
+/* Keeps the grid working cleanly if #gifts is wrapped in <details> */
+#gifts:has(> details) {
+  display: block;
+}
+
+#gifts details::details-content,
+#gifts .gift-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
 }
 
 .card {
@@ -426,7 +731,10 @@ h3 {
   border: 2px solid var(--green);
   border-radius: 14px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: transform 0.25s, box-shadow 0.25s;
+  transition:
+    transform 0.32s var(--ease-out),
+    box-shadow 0.32s ease,
+    border-color 0.25s ease;
 }
 
 .card::before {
@@ -440,8 +748,9 @@ h3 {
 }
 
 .card:hover {
-  transform: translateY(-5px) rotate(-0.6deg);
-  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.25);
+  transform: translateY(-7px) rotate(-0.8deg) scale(1.015);
+  border-color: var(--gold);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.25);
 }
 
 .card h3 {
@@ -459,6 +768,11 @@ h3 {
   height: 36px;
   width: auto;
   max-width: 100%;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.card:hover .store-logo {
+  transform: scale(1.06);
 }
 
 .card .disclosure {
@@ -475,12 +789,21 @@ h3 {
   text-decoration: none;
   background: linear-gradient(180deg, #2e7d32, var(--green));
   border-radius: 8px;
-  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  transition:
+    background 0.25s ease,
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.2s ease;
 }
 
 .card a:hover {
   background: linear-gradient(180deg, #d63a30, var(--red));
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 14px rgba(179, 38, 30, 0.3);
+}
+
+.card a:active {
+  transform: translateY(1px) scale(0.98);
 }
 
 /* ============================================================
@@ -490,44 +813,6 @@ h3 {
   text-align: center;
 }
 
-summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-summary::-webkit-details-marker {
-  display: none;
-}
-
-summary h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  transition: color 0.2s;
-}
-
-summary:hover h2 {
-  color: var(--green);
-}
-
-summary h2::after {
-  content: "+";
-  margin-left: auto;
-  width: 1.5em;
-  height: 1.5em;
-  line-height: 1.4em;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 1.1rem;
-  color: var(--white);
-  background: var(--gold);
-  border-radius: 50%;
-}
-
-details[open] summary h2::after {
-  content: "−";
-}
-
 #quiz-form fieldset {
   max-width: 340px;
   margin: 16px auto;
@@ -535,6 +820,17 @@ details[open] summary h2::after {
   text-align: left;
   border: 1.5px solid rgba(179, 38, 30, 0.4);
   border-radius: 14px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+
+#quiz-form fieldset:hover,
+#quiz-form fieldset:focus-within {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(212, 160, 23, 0.18);
 }
 
 #quiz-form legend {
@@ -549,12 +845,21 @@ details[open] summary h2::after {
   padding: 6px 14px 6px 10px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.2s ease;
 }
 
-#quiz-form label:hover,
-#quiz-form label:has(input:checked) {
+#quiz-form label:hover {
   background: rgba(255, 214, 107, 0.5);
+  transform: translateX(3px);
+}
+
+#quiz-form label:has(input:checked) {
+  background: rgba(255, 214, 107, 0.72);
+  transform: scale(1.02);
+  box-shadow: 0 2px 8px rgba(212, 160, 23, 0.28);
 }
 
 #quiz-form input[type="radio"] {
@@ -570,6 +875,12 @@ details[open] summary h2::after {
   border: 2px solid var(--gold);
   border-radius: 14px;
   box-shadow: 0 4px 12px rgba(212, 160, 23, 0.35);
+  animation: pop 0.45s var(--ease-out) both;
+  transition: transform 0.25s var(--ease-out);
+}
+
+#quiz-result:not(:empty):hover {
+  transform: translateY(-2px);
 }
 
 /* ============================================================
@@ -605,6 +916,10 @@ details[open] summary h2::after {
 
 /* Respect visitors who turn animations off in their device settings */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
