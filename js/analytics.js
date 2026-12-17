@@ -1,11 +1,10 @@
-// Sends a custom event to Google, but only if Google's code has loaded
 function track(eventName, details = {}) {
   if (typeof gtag === "function") {
     gtag("event", eventName, details);
   }
 }
 
-// 1. Store link clicks: records which store the visitor chose
+
 document.querySelectorAll(".card a").forEach(function (link) {
   link.addEventListener("click", function () {
     track("store_click", {
@@ -15,7 +14,7 @@ document.querySelectorAll(".card a").forEach(function (link) {
   });
 });
 
-// 2. Quiz completion: main.js sends this event once all three answers are picked
+
 const trackedQuizForm = document.getElementById("quiz-form");
 trackedQuizForm.addEventListener("quizcomplete", function (event) {
   track("quiz_complete", {
@@ -25,7 +24,7 @@ trackedQuizForm.addEventListener("quizcomplete", function (event) {
   });
 });
 
-// 3. Section views: records each section once when at least half of it is on screen
+
 const seenSections = new Set();
 const observer = new IntersectionObserver(function (entries) {
   entries.forEach(function (entry) {
@@ -40,7 +39,7 @@ document.querySelectorAll("section").forEach(function (section) {
   observer.observe(section);
 });
 
-// 4. Scroll depth: records once when the visitor has scrolled halfway down
+
 let halfwayReached = false;
 window.addEventListener("scroll", function () {
   const bottomOfView = window.scrollY + window.innerHeight;
