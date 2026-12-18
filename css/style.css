@@ -163,14 +163,11 @@ section:not(#hero):has(> details:not([open])):hover {
    ARTICLE: each one is a golden text space
    ============================================================ */
 article {
-/*
+
   position: relative;
   z-index: 1;
   max-width: 800px;
   margin: 0 auto;
-  padding: 32px 20px;
-}*/
-
 
   width: calc(100% - 35px);
   margin: 24px auto;
