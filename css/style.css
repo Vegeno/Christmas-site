@@ -193,7 +193,7 @@ article {
   /* Layer 1: the dark panel, clipped to the inside.
      Layer 2: a rotating colour wheel, showing only in the 3px border. */
   background:
-    linear-gradient(160deg, #1f0b11 0%, #0d1c12 100%) padding-box,
+  /*  linear-gradient(160deg, #1f0b11 0%, #0d1c12 100%) padding-box,*/
     conic-gradient(
       from var(--glow-angle),
       var(--glow-1), var(--glow-2), var(--glow-3), var(--glow-4), var(--glow-1)
