@@ -178,7 +178,7 @@ article {
   --glow-3: #fbbc05;   /* yellow */
   --glow-4: #34a853;   /* green  */
   --glow-reach: 14px;  /* how far each colour pushes out from its side */
-  --glow-blur: 26px;   /* how soft the shadow is */
+  --glow-blur: 126px;   /* how soft the shadow is */
   --glow-speed: 8s;    /* time for one full turn: bigger = slower */
 
   position: relative;
