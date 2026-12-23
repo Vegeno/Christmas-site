@@ -177,3 +177,31 @@ quizForm.addEventListener("change", function () {
     track("wish_generated", { tone: tone, source: data.source });
   });
 })();
+
+
+/* ==========================================================
+   Snow caps: snow lands on top of a few sections, then melts.
+   Added by script so index.html stays clean.
+   ========================================================== */
+(function () {
+  var targets = document.querySelectorAll("#story, #wish, #quiz, #support");
+  targets.forEach(function (el, index) {
+    el.classList.add("has-snow");
+    var cap = document.createElement("div");
+    cap.className = "snow-cap";
+    cap.setAttribute("aria-hidden", "true");
+
+    var html = '<div class="snow-mound" style="animation-delay:' + (-index * 3) + 's"></div>';
+    for (var i = 0; i < 9; i++) {
+      var x = 5 + i * 11 + (i % 2) * 3;
+      var size = 4 + (i % 3) * 2;
+      html += '<span class="snow-flake" style="--x:' + x + '%;--sz:' + size + 'px;--t:' + (2.6 + (i % 4) * 0.5) +
+              's;--d:' + (-i * 0.7 - index) + 's"></span>';
+    }
+    for (var j = 0; j < 5; j++) {
+      html += '<span class="snow-drip" style="--x:' + (12 + j * 19) + '%;--d:' + (-(index * 3) - j * 0.6) + 's"></span>';
+    }
+    cap.innerHTML = html;
+    el.insertBefore(cap, el.firstChild);
+  });
+})();
