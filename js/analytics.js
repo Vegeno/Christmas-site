@@ -5,12 +5,32 @@ function track(eventName, details = {}) {
 }
 
 
-document.querySelectorAll(".card a").forEach(function (link) {
+/* Jumia link (now in the footer) */
+document.querySelectorAll('a[rel~="sponsored"]').forEach(function (link) {
   link.addEventListener("click", function () {
     track("store_click", {
-      store_name: link.textContent.trim(),
-      page_section: "gifts"
+      store_name: link.dataset.store || link.textContent.trim(),
+      page_section: "footer"
     });
+  });
+});
+
+
+/* WhatsApp support link and hero buttons */
+document.querySelectorAll("a[data-track]").forEach(function (link) {
+  link.addEventListener("click", function () {
+    track(link.dataset.track, {});
+  });
+});
+
+
+/* "Continue reading" opened or closed */
+document.querySelectorAll("details.more").forEach(function (box) {
+  box.addEventListener("toggle", function () {
+    if (box.open) {
+      const chapter = box.closest(".chapter");
+      track("read_more", { chapter: chapter ? chapter.id : "unknown" });
+    }
   });
 });
 
@@ -25,6 +45,7 @@ trackedQuizForm.addEventListener("quizcomplete", function (event) {
 });
 
 
+/* Which parts of the page were actually seen (sections, the article, its chapters and the footer) */
 const seenSections = new Set();
 const observer = new IntersectionObserver(function (entries) {
   entries.forEach(function (entry) {
@@ -33,10 +54,10 @@ const observer = new IntersectionObserver(function (entries) {
       track("section_view", { section_name: entry.target.id });
     }
   });
-}, { threshold: 0.5 });
+}, { threshold: 0.3 });
 
-document.querySelectorAll("section").forEach(function (section) {
-  observer.observe(section);
+document.querySelectorAll("section[id], article[id], .chapter[id], footer[id]").forEach(function (part) {
+  observer.observe(part);
 });
 
 
