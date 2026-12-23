@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Christmas Joy</title>
+  <meta name="description" content="The real history of Christmas, fact versus myth. Plus free personal Christmas greetings you can send to a friend.">
   <link rel="stylesheet" href="css/style.css">
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJZMHJH6PL"></script>
@@ -15,98 +16,242 @@
     gtag('config', 'G-PJZMHJH6PL');
   </script>
 </head>
-<body>
+<body id="top">
 
-  <!-- 1. HERO: title, message and countdown -->
-  <section id="hero">
-    <h1 id="hero-title">Merry Christmas!</h1>
-    <p>Wishing you warmth, joy and good company this season.</p>
-    <p id="countdown">Loading countdown...</p>
-  </section>
+  <!-- Christmas lights: pinned to the top of the screen, they stay put while you scroll -->
+  <div class="lights" aria-hidden="true"></div>
 
-  <!-- Paragraph section -->
-  <article id="innertxt">
-    <fieldset>
-    <p>People often celebrate Christmas without knowing the truth about what the celebration really is.
-There has been a lot of controversies behind it and here we will separate what is true from what is not.</p>
+  <!-- 1. HERO: navigation, title, message, countdown -->
+  <header id="hero">
+    <!-- Soft gift emojis that fall and bounce behind the text -->
+    <div class="gift-fx" aria-hidden="true">
+      <span style="--x:4%;  --s:1.6rem; --o:.22; --b:1.5px; --t:11s; --d:-1s">🎁</span>
+      <span style="--x:15%; --s:2.1rem; --o:.18; --b:2.5px; --t:14s; --d:-6s">🎁</span>
+      <span style="--x:26%; --s:1.5rem; --o:.26; --b:1px;   --t:12s; --d:-3s">🎁</span>
+      <span style="--x:37%; --s:2.4rem; --o:.20; --b:3px;   --t:16s; --d:-9s">🎁</span>
+      <span style="--x:48%; --s:1.7rem; --o:.24; --b:2px;   --t:13s; --d:-5s">🎁</span>
+      <span style="--x:59%; --s:2rem;   --o:.18; --b:1.5px; --t:15s; --d:-11s">🎁</span>
+      <span style="--x:70%; --s:1.5rem; --o:.26; --b:2.5px; --t:12s; --d:-2s">🎁</span>
+      <span style="--x:81%; --s:2.2rem; --o:.20; --b:1px;   --t:17s; --d:-8s">🎁</span>
+      <span style="--x:92%; --s:1.8rem; --o:.22; --b:2px;   --t:14s; --d:-4s">🎁</span>
+    </div>
 
-    <p>Christmas is observed around the world as both a major Christian liturgical feast commemorating the birth of Jesus Christ and a global cultural holiday [1]. However, much of what people assume about its origins, traditions, and history is surrounded by misconceptions. Below, we separate historical fact from common myth based on early documents and scholarly research.</p>
-    </fieldset>
+    <div class="hero-inner">
+      <nav class="topbar" aria-label="Main menu">
+        <a class="brand" href="#top">🎄 Christmas Joy</a>
+        <ul>
+          <li><a href="#story">The Story</a></li>
+          <li><a href="#wish">Send a Greeting</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </nav>
+
+      <h1 id="hero-title">Merry Christmas!</h1>
+      <p>Wishing you warmth, joy and good company this season.</p>
+      <p id="countdown">Loading countdown...</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#wish" data-track="hero_send_greeting">Send a Christmas Greeting</a>
+        <a class="btn btn-ghost" href="#story" data-track="hero_read_story">Read the story</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. THE ARTICLE: five chapters, each with a short version and a "Continue reading" option -->
+  <article id="story">
+    <header class="article-head">
+      <p class="kicker">The truth about Christmas</p>
+      <h2>Christmas is not what you think</h2>
+      <p class="meta">5 chapters · about 6 minutes to read it all</p>
+    </header>
+
+    <div class="intro">
+      <p>Most people celebrate Christmas without knowing where it came from. The real history is messier than the story we were told.</p>
+      <p>Below, we separate historical fact from common myth, using early documents and scholarly research.</p>
+    </div>
+
+    <nav class="chapter-nav" aria-label="Chapters">
+      <a href="#chapter-1">1 · Rome</a>
+      <a href="#chapter-2">2 · No birthday</a>
+      <a href="#chapter-3">3 · December 25</a>
+      <a href="#chapter-4">4 · Banned</a>
+      <a href="#chapter-5">5 · The makeover</a>
+    </nav>
+
+    <!-- CHAPTER 1 -->
+    <div class="chapter" id="chapter-1">
+      <p class="kicker">Chapter 1</p>
+      <h3>Rome was already partying in December</h3>
+      <p class="lead">Long before Christmas existed, Rome packed the midwinter season with festivals. Saturnalia brought days of feasting, gifts and flipped social rules. On December 25, Romans also celebrated the Birthday of the Unconquered Sun.</p>
+
+      <details class="more">
+        <summary><span class="more-closed">Continue reading</span><span class="more-open">Show less</span></summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>Saturnalia honoured Saturn,</strong> the god of agriculture. It started on December 17, after the Temple of Saturn was dedicated in 497 BC. Later it grew into seven days of public and private partying, ending on December 23.</li>
+            <li><strong>It looked back to a Golden Age.</strong> The Roman writer Catullus called it "the best of days". The idea was a lost time of shared abundance, with no social classes, no private property and no forced labour.</li>
+            <li><strong>The social order flipped.</strong> Slaves could speak freely, could not be punished, and were served at the table by their masters. Business, court cases and declarations of war stopped.</li>
+            <li><strong>Families chose a mock ruler,</strong> the Saturnalicius princeps, who gave silly orders such as telling guests to sing naked or jump into cold water. This later echoed in the medieval Lord of Misrule.</li>
+            <li><strong>Gifts were modest on purpose:</strong> clay or wax figurines, writing tablets, combs, dice, sports gear, exotic pets and wax candles. The candles stood for the sun returning after the solstice.</li>
+            <li><strong>Then came Kalends,</strong> the Roman New Year festival.</li>
+            <li><strong>In AD 274, Emperor Aurelian</strong> made the cult of Sol Invictus ("the Unconquered Sun") a top imperial cult. He set its festival, the Birthday of the Unconquered Sun, on December 25, with thirty chariot races at the Circus Maximus. It marked the turning point when daylight starts to grow again.</li>
+            <li><strong>Early Christians used sun imagery for Jesus.</strong> They called him the "true Sun" and the "Sun of Righteousness", a phrase from the prophet Malachi. A late third-century mosaic beneath the Vatican even shows Christ as the sun god Sol, driving a chariot of light.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <aside class="dyk">
+      <span class="dyk-tag">Did you know?</span>
+      <p>During Saturnalia, slaves were served at the table by their masters, and families picked a mock "ruler" who gave everyone silly orders.</p>
+    </aside>
+
+    <!-- CHAPTER 2 -->
+    <div class="chapter" id="chapter-2">
+      <p class="kicker">Chapter 2</p>
+      <h3>For centuries, nobody celebrated Jesus' birth</h3>
+      <p class="lead">For the first two centuries, Christian leaders focused on Easter: the death and resurrection of Jesus. Their early feast lists never mention a birth celebration. Only two of the four Gospels even tell the birth story.</p>
+
+      <details class="more">
+        <summary><span class="more-closed">Continue reading</span><span class="more-open">Show less</span></summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>The early church calendar centred on Easter.</strong> Writers such as Tertullian and Irenaeus listed the Christian feasts. None of their lists mention a Nativity celebration.</li>
+            <li><strong>Matthew and Luke</strong> are the only Gospels with a birth story. Between them: a Roman census under Caesar Augustus and Quirinius, a humble birth in Bethlehem, shepherds and wise men.</li>
+            <li><strong>Mark</strong> starts with Jesus as an adult, being baptised.</li>
+            <li><strong>John</strong> opens with a theological prologue about the incarnation, not a birth scene.</li>
+            <li><strong>No Gospel gives a date</strong> for the birth.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <aside class="dyk">
+      <span class="dyk-tag">Did you know?</span>
+      <p>Only Matthew and Luke tell the story of Jesus' birth. Mark starts with an adult Jesus, and John opens with theology.</p>
+    </aside>
+
+    <!-- CHAPTER 3 -->
+    <div class="chapter" id="chapter-3">
+      <p class="kicker">Chapter 3</p>
+      <h3>So why December 25? Historians still debate it</h3>
+      <p class="lead">The earliest record of Christmas on December 25 comes from Rome and points back to AD 336. Why that date was picked is still argued over. Historians offer three theories, and none is proven.</p>
+
+      <details class="more">
+        <summary><span class="more-closed">Continue reading</span><span class="more-open">Show less</span></summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>The earliest record</strong> is the Chronograph of 354, also called the Calendar of Filocalus. Its entries point back to AD 336, under Pope Julius I.</li>
+            <li><strong>By the late 300s,</strong> Church Fathers including John Chrysostom, Augustine and Jerome confirm that December 25 was widely used in the West.</li>
+            <li><strong>The East started with January 6,</strong> Epiphany, which focused mainly on the baptism of Jesus. Eastern churches then adopted December 25: Constantinople in 379, Antioch in 388, Alexandria in the 400s and Jerusalem by the 500s. The Armenian Church kept January 6.</li>
+            <li><strong>In 567,</strong> the Council of Tours declared the twelve days from December 25 to January 6 a sacred season, Christmastide.</li>
+          </ul>
+
+          <h4>The three theories</h4>
+          <ul>
+            <li><strong>1. Substitution.</strong> Church leaders picked December 25 on purpose, to take over popular Roman midwinter festivals (Saturnalia, Kalends, Sol Invictus) and give them Christian meaning.</li>
+            <li><strong>2. Calculation.</strong> Proposed by Louis Duchesne in 1889. Early Christian tradition linked the conception and death of Jesus to March 25. Add nine months and you get December 25. Duchesne himself admitted that no surviving early text spells out this calculation.</li>
+            <li><strong>3. Sun imagery and priority.</strong> Historians Steven Hijmans and Thomas Talley argue that Christian sun symbolism was growing before or alongside the Roman sun cult. So Aurelian's December 25 feast may have been set up to compete with the growing church, not the other way round.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="dyk-row">
+      <aside class="dyk">
+        <span class="dyk-tag">Did you know?</span>
+        <p>The Armenian Church still celebrates the birth of Jesus on January 6.</p>
+      </aside>
+      <aside class="dyk">
+        <span class="dyk-tag">Did you know?</span>
+        <p>In 567, the Council of Tours declared the twelve days from December 25 to January 6 a sacred season called Christmastide.</p>
+      </aside>
+    </div>
+
+    <!-- CHAPTER 4 -->
+    <div class="chapter" id="chapter-4">
+      <p class="kicker">Chapter 4</p>
+      <h3>Christmas was rowdy, political and banned</h3>
+      <p class="lead">Medieval Christmas meant heavy drinking, gambling and mock bishops. Kings used it for coronations. Then the Puritans banned it, in England and in colonial America.</p>
+
+      <details class="more">
+        <summary><span class="more-closed">Continue reading</span><span class="more-open">Show less</span></summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>Medieval Christmas was wild.</strong> It kept the rowdy habits of Saturnalia and Yule, the old Germanic winter festival: carolling, heavy drinking, gambling, masques, and "Boy Bishops" or Lords of Misrule running the fun.</li>
+            <li><strong>1223:</strong> Francis of Assisi built the first live Nativity scene, with carols, in Greccio, Italy, to pull people's devotion back to the story.</li>
+            <li><strong>Kings loved it.</strong> Charlemagne was crowned emperor on Christmas Day in 800. King Edmund the Martyr was anointed on Christmas in 855. William the Conqueror was crowned king of England on Christmas Day in 1066. At Richard II's feast in 1377, chroniclers counted 28 oxen and 300 sheep.</li>
+            <li><strong>The backlash.</strong> English Puritans and Scottish Presbyterians said Christmas had no biblical command and was tainted by Catholic tradition and bad behaviour. Lutheran and Anglican churches kept it.</li>
+            <li><strong>1640:</strong> the Scottish Parliament abolished the observance of Yule. <strong>1647:</strong> England's Puritan Parliament banned Christmas outright. Oliver Cromwell ordered troops to search homes and take holiday food, which set off pro-Christmas riots in cities like Canterbury.</li>
+            <li><strong>In America,</strong> the Pilgrims spent their first December 25, in 1620, working in the fields to show they rejected the holiday. From 1659 to 1681, Massachusetts fined anyone caught observing Christmas five shillings. Meanwhile Anglicans in Virginia and Moravian settlers in Pennsylvania celebrated happily.</li>
+            <li><strong>Even later,</strong> the US Congress worked on December 25 every year from 1789 to 1855, and some New England schools stayed open on Christmas Day until around 1870.</li>
+            <li><strong>The Soviet Union</strong> banned Christmas celebrations, trees and religious services after the 1917 revolution. The trees and gifts moved to New Year's Day. Orthodox Christmas returned as a public holiday in Russia in 1991, after about seven decades.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="dyk-row">
+      <aside class="dyk">
+        <span class="dyk-tag">Did you know?</span>
+        <p>The US Congress held official business on December 25 every year from 1789 to 1855.</p>
+      </aside>
+      <aside class="dyk">
+        <span class="dyk-tag">Did you know?</span>
+        <p>From 1659 to 1681, Massachusetts fined people five shillings for observing Christmas.</p>
+      </aside>
+    </div>
+
+    <!-- CHAPTER 5 -->
+    <div class="chapter" id="chapter-5">
+      <p class="kicker">Chapter 5</p>
+      <h3>The Christmas you know was built in the 1800s</h3>
+      <p class="lead">The gentle, family Christmas is a 19th-century makeover. Writers like Dickens reshaped it, and shops and factories sold it. Santa Claus is a rebuild of Saint Nicholas.</p>
+
+      <details class="more">
+        <summary><span class="more-closed">Continue reading</span><span class="more-open">Show less</span></summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>The big shift</strong> happened in the mid-1800s in Britain and the United States. Christmas went from a noisy public carnival to a warm, home-centred festival. Writers and the Industrial Revolution drove the change.</li>
+            <li><strong>1843:</strong> Charles Dickens published <em>A Christmas Carol</em>. It tied Christmas to family, generosity and making peace. Washington Irving and Thomas Hervey wrote in the same spirit.</li>
+            <li><strong>Santa started as Saint Nicholas,</strong> a fourth-century Greek bishop of Myra, in modern Turkey. He was known for secret generosity. His feast day, December 6, had long been marked with gifts for children.</li>
+            <li><strong>The Reformation moved the gifts.</strong> Many European Protestants shifted gift-bringing to the <em>Christkindl</em> (Christ Child) on Christmas Eve.</li>
+            <li><strong>New York finished the job.</strong> Washington Irving, Clement Clarke Moore (author of the 1822 poem <em>A Visit from St. Nicholas</em>) and the illustrator Thomas Nast turned the Dutch Sinterklaas into Santa Claus, and moved his gifts and chimney deliveries to Christmas Eve.</li>
+            <li><strong>Then shops took over.</strong> Sir Henry Cole introduced the first commercial Christmas card in England in 1843, and Louis Prang brought the idea to America in 1875. Decorated fir trees, popularised in Britain by Queen Victoria and Prince Albert in 1841, spread across North America. Wrapping paper, glass ornaments, tree lights (from the 1880s) and shop displays followed.</li>
+            <li><strong>June 28, 1870:</strong> the United States declared Christmas a federal holiday.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="bottom-line">
+      <span class="dyk-tag">The bottom line</span>
+      <p>Christmas was never one fixed, purely spiritual tradition. It mixed Roman festivals with Christian belief, survived bans, and was remade by Victorian writers and shopkeepers. It lasts because it keeps adapting.</p>
+    </div>
+
+    <div class="dyk-row">
+      <aside class="dyk">
+        <span class="dyk-tag">Did you know?</span>
+        <p>Saint Nicholas was a bishop in Myra, in what is now Turkey. According to Christian tradition, he secretly dropped bags of gold into a poor man's house so his three daughters could have dowries. His feast day is December 6.</p>
+      </aside>
+      <aside class="dyk">
+        <span class="dyk-tag">Did you know?</span>
+        <p>In Nigeria, Christmas means family, new clothes, church carol services and big shared meals. Jollof rice, fried rice, chicken, puff-puff and chin chin are on many tables, and families travel home to be together.</p>
+      </aside>
+      <aside class="dyk">
+        <span class="dyk-tag">Did you know?</span>
+        <p>Christmas tree lights were only introduced in the 1880s, and the first commercial Christmas card was sold in England in 1843.</p>
+      </aside>
+    </div>
+
+    <!-- TODO (not shown on the page): add the titles of your six research sources here as a "Sources" list. -->
   </article>
 
-  <!-- 2. SANTA FACTS -->
-  <section id="santa">
-    <h2>Did you know?</h2>
-    <p>
-      Saint Nicholas was a bishop in Myra, in what is now Turkey, during the
-      3rd and 4th centuries. He became known for secretly giving gifts to
-      people in need, and his feast day is December 6.
-    </p>
-  </section>
-
-  <!-- 3. NIGERIAN CHRISTMAS -->
-  <section id="nigeria">
-    <h2>Christmas in Nigeria</h2>
-    <p>
-      Christmas in Nigeria is a time for family, new clothes, church carol
-      services and big shared meals. Jollof rice, fried rice, chicken, puff-puff
-      and chin chin are on many tables, and families travel home to be together.
-    </p>
-  </section>
-
-  <!-- 4. GIFT IDEAS -->
-  <section id="gifts">
-    <details>
-      <summary><h2>Gift Ideas</h2></summary>
-    <div class="card">
-      <img src="https://i.postimg.cc/Z5zf88X1/jumia-png.png" alt="Jumia logo" class="store-logo">
-      <h3>Want a Christmas gift?</h3>
-      <p>Get ideas on Jumia.</p>
-      <a href="https://jforce.jumia.com.ng/s/ulc6QgS" target="_blank" rel="sponsored noopener">Shop on Jumia</a>
-      <p class="disclosure">Your Christmas is incomplete without a new item.</p>
-    </details>
-    </div>
-  </section>
-
-  <!-- 5. QUIZ -->
-  <section id="quiz">
-    <details>
-      <summary><h2>Find Your Gift</h2></summary>
-    <form id="quiz-form">
-      <fieldset>
-        <legend>— Who are you shopping for? —</legend>
-        <label><input type="radio" name="q1" value="family" required> Family</label><br>
-        <label><input type="radio" name="q1" value="friend"> A friend</label><br>
-        <label><input type="radio" name="q1" value="child"> A child</label>
-      </fieldset>
-
-      <fieldset>
-        <legend>— What is your budget?—</legend>
-        <label><input type="radio" name="q2" value="low" required> Low</label><br>
-        <label><input type="radio" name="q2" value="mid"> Medium</label><br>
-        <label><input type="radio" name="q2" value="high"> High</label>
-      </fieldset>
-
-      <fieldset>
-        <legend>— What do they enjoy? —</legend>
-        <label><input type="radio" name="q3" value="cozy" required> Staying cozy</label><br>
-        <label><input type="radio" name="q3" value="tech"> Gadgets</label><br>
-        <label><input type="radio" name="q3" value="style"> Fashion</label>
-      </fieldset>
-
-
-
-    </form>
-    <p id="quiz-result"></p>
-    </details>
-  </section>
-
-
-  <!-- 1c. WISH GENERATOR -->
+  <!-- 3. WISH GENERATOR -->
   <section id="wish">
-    <details>
-      <summary><h2>Send a Christmas Greeting</h2></summary>
-    <p>Type a friend's name and pick a style. You'll get a personal wish page to send them.</p>
+    <p class="kicker">Free · takes 10 seconds</p>
+    <h2>Send a Christmas Greeting</h2>
+    <p class="section-intro">Type a friend's name and pick a style. You'll get a personal wish page to send them.</p>
 
     <form id="wish-form">
       <label for="wish-name">Their name</label>
@@ -131,8 +276,89 @@ There has been a lot of controversies behind it and here we will separate what i
       <a id="wish-whatsapp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
       <button id="wish-copy" type="button">Copy link</button>
     </div>
+  </section>
+
+  <!-- 4. QUIZ -->
+  <section id="quiz">
+    <details>
+      <summary><h2>Find Your Gift</h2></summary>
+    <form id="quiz-form">
+      <fieldset>
+        <legend>— Who are you shopping for? —</legend>
+        <label><input type="radio" name="q1" value="family" required> Family</label><br>
+        <label><input type="radio" name="q1" value="friend"> A friend</label><br>
+        <label><input type="radio" name="q1" value="child"> A child</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>— What is your budget? —</legend>
+        <label><input type="radio" name="q2" value="low" required> Low</label><br>
+        <label><input type="radio" name="q2" value="mid"> Medium</label><br>
+        <label><input type="radio" name="q2" value="high"> High</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>— What do they enjoy? —</legend>
+        <label><input type="radio" name="q3" value="cozy" required> Staying cozy</label><br>
+        <label><input type="radio" name="q3" value="tech"> Gadgets</label><br>
+        <label><input type="radio" name="q3" value="style"> Fashion</label>
+      </fieldset>
+    </form>
+    <p id="quiz-result"></p>
     </details>
   </section>
+
+  <!-- 5. FOOTER: a board split in two. Jumia on one side, support and services on the other -->
+  <footer id="support">
+    <div class="gift-fx" aria-hidden="true">
+      <span style="--x:6%;  --s:1.7rem; --o:.22; --b:2px;   --t:13s; --d:-4s">🎁</span>
+      <span style="--x:17%; --s:2.2rem; --o:.18; --b:3px;   --t:16s; --d:-10s">🎁</span>
+      <span style="--x:28%; --s:1.5rem; --o:.26; --b:1px;   --t:12s; --d:-1s">🎁</span>
+      <span style="--x:39%; --s:2rem;   --o:.20; --b:2.5px; --t:15s; --d:-7s">🎁</span>
+      <span style="--x:50%; --s:1.6rem; --o:.24; --b:1.5px; --t:14s; --d:-12s">🎁</span>
+      <span style="--x:61%; --s:2.3rem; --o:.18; --b:3px;   --t:17s; --d:-3s">🎁</span>
+      <span style="--x:72%; --s:1.5rem; --o:.26; --b:1px;   --t:11s; --d:-8s">🎁</span>
+      <span style="--x:83%; --s:2rem;   --o:.20; --b:2px;   --t:15s; --d:-5s">🎁</span>
+      <span style="--x:94%; --s:1.7rem; --o:.22; --b:2.5px; --t:13s; --d:-9s">🎁</span>
+    </div>
+
+    <div class="footer-board">
+      <!-- Left half: Jumia, the whole panel is one link -->
+      <div class="board-shop">
+        <p class="kicker">Shop</p>
+        <a class="shop-link" href="https://jforce.jumia.com.ng/s/ulc6QgS" target="_blank" rel="sponsored noopener" data-store="Shop on Jumia">
+          <img src="https://i.postimg.cc/Z5zf88X1/jumia-png.png" alt="Jumia" class="store-logo">
+          <span class="shop-title">Want a Christmas gift?</span>
+          <span class="shop-text">Get ideas on Jumia.</span>
+          <span class="shop-btn">Shop on Jumia →</span>
+        </a>
+        <p class="disclosure">Your Christmas is incomplete without a new item. We may earn a commission on purchases made through this link.</p>
+      </div>
+
+      <!-- Right half: support and services -->
+      <div class="board-info">
+        <div class="info-col">
+          <h3>Support</h3>
+          <ul>
+            <li>Questions, corrections or a problem with your wish link? Message me directly.</li>
+          </ul>
+          <a class="wa-btn" href="https://wa.me/2348079033361?text=Hello%2C%20I%27m%20contacting%20you%20from%20the%20Christmas%20Joy%20site." target="_blank" rel="noopener" data-track="whatsapp_support">💬 Chat on WhatsApp</a>
+          <p class="phone">08079033361</p>
+        </div>
+        <div class="info-col">
+          <h3>Services</h3>
+          <ul>
+            <li>Free personal Christmas greeting pages</li>
+            <li>Christmas history and facts</li>
+            <li>Gift ideas and shop links</li>
+            <li>A quick gift-finder quiz</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="copyright">© 2026 Christmas Joy. Merry Christmas!</p>
+  </footer>
 
   <script src="js/main.js"></script>
   <script src="js/analytics.js"></script>
