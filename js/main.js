@@ -180,28 +180,56 @@ quizForm.addEventListener("change", function () {
 
 
 /* ==========================================================
-   Snow caps: snow lands on top of a few sections, then melts.
+   Snow: lands on the big sections and on each chapter, then melts.
+   Clouds ("Did you know?") drop snow onto the chapter below.
    Added by script so index.html stays clean.
    ========================================================== */
 (function () {
-  var targets = document.querySelectorAll("#story, #wish, #quiz, #support");
-  targets.forEach(function (el, index) {
+  function flakes(count, offset, spread) {
+    var out = "";
+    for (var i = 0; i < count; i++) {
+      var x = 4 + i * (spread / count) + (i % 2) * 3;
+      var size = 3 + (i % 3) * 1.5;
+      out += '<span class="snow-flake" style="--x:' + x + '%;--sz:' + size + 'px;--t:' + (2.4 + (i % 4) * 0.5) +
+             's;--d:' + (-i * 0.6 - offset) + 's"></span>';
+    }
+    return out;
+  }
+
+  /* Big sections: snow falls from above, a heap grows, then melts and drips */
+  document.querySelectorAll("#story, #wish, #quiz, #support").forEach(function (el, index) {
     el.classList.add("has-snow");
     var cap = document.createElement("div");
     cap.className = "snow-cap";
     cap.setAttribute("aria-hidden", "true");
-
-    var html = '<div class="snow-mound" style="animation-delay:' + (-index * 3) + 's"></div>';
-    for (var i = 0; i < 9; i++) {
-      var x = 5 + i * 11 + (i % 2) * 3;
-      var size = 4 + (i % 3) * 2;
-      html += '<span class="snow-flake" style="--x:' + x + '%;--sz:' + size + 'px;--t:' + (2.6 + (i % 4) * 0.5) +
-              's;--d:' + (-i * 0.7 - index) + 's"></span>';
-    }
+    var html = '<div class="snow-mound" style="animation-delay:' + (-index * 3) + 's"></div>' + flakes(9, index, 90);
     for (var j = 0; j < 5; j++) {
       html += '<span class="snow-drip" style="--x:' + (12 + j * 19) + '%;--d:' + (-(index * 3) - j * 0.6) + 's"></span>';
     }
     cap.innerHTML = html;
     el.insertBefore(cap, el.firstChild);
+  });
+
+  /* Chapters: a smaller heap of snow on top of each one */
+  document.querySelectorAll(".chapter").forEach(function (el, index) {
+    el.classList.add("has-snow");
+    var cap = document.createElement("div");
+    cap.className = "snow-cap small";
+    cap.setAttribute("aria-hidden", "true");
+    var html = '<div class="snow-mound" style="animation-delay:' + (-(index * 2.4) - 1) + 's"></div>';
+    for (var j = 0; j < 3; j++) {
+      html += '<span class="snow-drip" style="--x:' + (20 + j * 27) + '%;--d:' + (-(index * 2.4) - 1 - j * 0.5) + 's"></span>';
+    }
+    cap.innerHTML = html;
+    el.insertBefore(cap, el.firstChild);
+  });
+
+  /* Clouds: snow falls from the cloud down onto the chapter below */
+  document.querySelectorAll(".dyk").forEach(function (el, index) {
+    var fall = document.createElement("div");
+    fall.className = "cloud-snow";
+    fall.setAttribute("aria-hidden", "true");
+    fall.innerHTML = flakes(6, index * 0.8, 84);
+    el.appendChild(fall);
   });
 })();
