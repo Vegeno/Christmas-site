@@ -45,7 +45,7 @@ p { margin: 0 0 1em; }
 a { color: var(--gold-light); }
 :focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
 
-/* ---------- Christmas lights: fixed to the top of the screen ---------- */
+/* ---------- Christmas lights: fixed to the top, glowing and twinkling ---------- */
 .lights {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -53,16 +53,31 @@ a { color: var(--gold-light); }
   z-index: 1000;
   pointer-events: none;
   background:
-    /* bulbs */
-    radial-gradient(circle at 14px 17px, #ff4d4d 0 5px, transparent 6px) 0 0 / 120px 30px repeat-x,
-    radial-gradient(circle at 44px 17px, #ffd66b 0 5px, transparent 6px) 0 0 / 120px 30px repeat-x,
-    radial-gradient(circle at 74px 17px, #4dff88 0 5px, transparent 6px) 0 0 / 120px 30px repeat-x,
-    radial-gradient(circle at 104px 17px, #5ab0ff 0 5px, transparent 6px) 0 0 / 120px 30px repeat-x,
-    /* wire */
     linear-gradient(#10281a, #10281a) 0 6px / 100% 3px no-repeat,
-    linear-gradient(180deg, rgba(0,0,0,.65), rgba(0,0,0,0));
-  filter: drop-shadow(0 0 5px rgba(255, 214, 107, .55));
+    linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,0));
 }
+.lights::before, .lights::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-repeat: repeat-x;
+  background-size: 120px 30px;
+  animation: bulb-a 2.4s ease-in-out infinite alternate;
+}
+/* red and green bulbs: bright core + soft coloured halo */
+.lights::before {
+  background-image:
+    radial-gradient(circle at 14px 17px, #fff4f0 0 1.5px, #ff4d4d 2.5px 5px, rgba(255, 77, 77, .6) 6px, rgba(255, 77, 77, 0) 15px),
+    radial-gradient(circle at 74px 17px, #f2fff6 0 1.5px, #4dff88 2.5px 5px, rgba(77, 255, 136, .6) 6px, rgba(77, 255, 136, 0) 15px);
+}
+/* gold and blue bulbs, out of step with the first pair */
+.lights::after {
+  background-image:
+    radial-gradient(circle at 44px 17px, #fffbe8 0 1.5px, #ffd66b 2.5px 5px, rgba(255, 214, 107, .65) 6px, rgba(255, 214, 107, 0) 15px),
+    radial-gradient(circle at 104px 17px, #f0f8ff 0 1.5px, #5ab0ff 2.5px 5px, rgba(90, 176, 255, .6) 6px, rgba(90, 176, 255, 0) 15px);
+  animation-name: bulb-b;
+}
+@keyframes bulb-a { from { opacity: .55; } to { opacity: 1; } }
+@keyframes bulb-b { from { opacity: 1; } to { opacity: .55; } }
 
 /* ---------- Layout wrappers ---------- */
 #story, #wish, #quiz {
@@ -81,12 +96,26 @@ a { color: var(--gold-light); }
   margin: 0 0 .6rem;
 }
 
-/* ---------- Shared "glass panel" look ---------- */
-#story, #wish, #quiz, .dyk, .chapter, .bottom-line {
-  background: var(--panel);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+/* ---------- Soft, feathered panels: the edges fade into the night background ---------- */
+#story, #wish, #quiz { isolation: isolate; background: none !important; box-shadow: none !important; }
+#story::before, #wish::before, #quiz::before, #story::after, #wish::after, #quiz::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
 }
+/* ::after = the dark, feathered panel */
+#story::after, #wish::after, #quiz::after { inset: 0; background: rgba(6, 32, 17, .62); }
+/* ::before = the moving multicolour glow, blurred so it has no edge */
+#story::before, #wish::before {
+  inset: -26px; z-index: -2; border-radius: 40px;
+  background: conic-gradient(from var(--glow-angle), rgba(255,59,59,.55), rgba(255,214,107,.5), rgba(77,255,136,.45), rgba(90,176,255,.55), rgba(199,125,255,.5), rgba(255,59,59,.55));
+  filter: blur(52px); opacity: .6;
+  -webkit-mask-image: none; mask-image: none;
+  animation: glow-spin 10s linear infinite;
+}
+#wish::before { opacity: .5; }
+#quiz::before { inset: -20px; z-index: -2; background: rgba(255, 214, 107, .14); filter: blur(40px); -webkit-mask-image: none; mask-image: none; }
 
 /* ==========================================================
    HERO
@@ -168,18 +197,8 @@ a { color: var(--gold-light); }
    ========================================================== */
 #story {
   padding: clamp(1.2rem, 4vw, 2.6rem);
-  border-radius: 20px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--panel), var(--panel)) padding-box,
-    conic-gradient(from var(--glow-angle), #ff3b3b, #ffd66b, #4dff88, #5ab0ff, #c77dff, #ff3b3b) border-box;
-  animation: glow-spin 9s linear infinite;
-  --g: 0.9;
-  box-shadow:
-    calc(cos(var(--glow-angle)) * 18px) calc(sin(var(--glow-angle)) * 18px) 38px -6px rgba(255, 59, 59, .55),
-    calc(cos(calc(var(--glow-angle) + 90deg)) * 18px) calc(sin(calc(var(--glow-angle) + 90deg)) * 18px) 38px -6px rgba(255, 214, 107, .5),
-    calc(cos(calc(var(--glow-angle) + 180deg)) * 18px) calc(sin(calc(var(--glow-angle) + 180deg)) * 18px) 38px -6px rgba(77, 255, 136, .45),
-    calc(cos(calc(var(--glow-angle) + 270deg)) * 18px) calc(sin(calc(var(--glow-angle) + 270deg)) * 18px) 38px -6px rgba(90, 176, 255, .5);
+  border-radius: 34px;
+  border: 0;
 }
 @keyframes glow-spin { to { --glow-angle: 360deg; } }
 
@@ -205,15 +224,19 @@ a { color: var(--gold-light); }
 }
 .chapter-nav a:hover { background: rgba(255, 214, 107, .16); border-color: var(--gold-light); color: var(--gold-light); }
 
-/* ---------- Chapters ---------- */
+/* ---------- Chapters: no box, just a soft divider ---------- */
 .chapter {
-  border: 1px solid var(--panel-edge);
-  border-left: 5px solid var(--gold);
-  border-radius: 14px;
-  padding: 1.2rem 1.3rem 1.1rem;
-  margin: 0 0 1rem;
+  position: relative;
+  padding: 1.6rem .4rem 1.1rem;
+  margin: 1.6rem 0 0;
+  background: none;
+  border: 0;
 }
-.chapter h3 { font-size: clamp(1.4rem, 4.2vw, 1.9rem); color: #fff; text-shadow: 0 0 12px rgba(255, 255, 255, .25); }
+.chapter::after {
+  content: ""; position: absolute; left: 6%; right: 6%; bottom: -.4rem; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 107, .45), transparent);
+}
+.chapter h3.chapter h3 { font-size: clamp(1.4rem, 4.2vw, 1.9rem); color: #fff; text-shadow: 0 0 12px rgba(255, 255, 255, .25); }
 .lead { font-size: 1.02rem; color: #fff; margin-bottom: .8rem; text-shadow: 0 0 8px rgba(255, 255, 255, .15); }
 
 details.more > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; }
@@ -234,50 +257,55 @@ details.more[open] .more-closed { display: none; }
 .more-body strong { color: var(--gold-light); }
 .more-body h4 { font-size: 1.25rem; color: #fff; margin: 1.2rem 0 .6rem; }
 
-/* ---------- Did you know? ---------- */
+/* ---------- Did you know? : small clouds that drop snow on the chapters ---------- */
 .dyk {
   position: relative;
-  margin: 0 0 1rem;
-  padding: 1rem 1.1rem 0.4rem;
-  border-radius: 14px;
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(var(--panel), var(--panel)) padding-box,
-    linear-gradient(135deg, #ff3b3b, #ffd66b, #4dff88, #5ab0ff) border-box;
-  font-size: .92rem;
-  line-height: 1.6;
+  isolation: isolate;
+  margin: 2.4rem 1rem 2.6rem;
+  padding: .75rem 1.2rem .35rem;
+  border: 0;
+  border-radius: 40px;
+  background: #eaf3f9;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: #1c3a4b;
+  font-size: .84rem;
+  line-height: 1.5;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)) drop-shadow(0 0 14px rgba(200, 230, 255, .25));
 }
-.dyk p { color: #eaf6ee; }
+/* the two round "puffs" on top of the cloud */
+.dyk::before, .dyk::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; background: #eaf3f9; }
+.dyk::before { width: 54px; height: 54px; left: 13%; top: -24px; }
+.dyk::after  { width: 78px; height: 78px; left: 42%; top: -36px; }
+.dyk p { color: #1c3a4b; margin-bottom: .6em; }
 .dyk-tag {
-  display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  color: #3a2800; background: linear-gradient(180deg, var(--gold-light), var(--gold));
-  padding: .18rem .6rem; border-radius: 6px; margin-bottom: .5rem;
+  display: inline-block; font-size: .64rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; background: var(--red);
+  padding: .14rem .55rem; border-radius: 999px; margin-bottom: .3rem;
 }
-.dyk-row { display: grid; gap: 1rem; margin: 0 0 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.dyk-row { display: grid; gap: 2.2rem 1.4rem; margin: 2.4rem 0 2.6rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .dyk-row .dyk { margin: 0; }
+.dyk-row .dyk:nth-child(2)::before { left: 62%; }
+.dyk-row .dyk:nth-child(2)::after  { left: 22%; width: 66px; height: 66px; top: -30px; }
+.dyk-row .dyk:nth-child(3)::before { left: 8%; width: 62px; height: 62px; }
+.dyk-row .dyk:nth-child(3)::after  { left: 55%; }
 
-.bottom-line {
+/* snow falling from a cloud onto the chapter below */
+.cloud-snow { position: absolute; left: 8%; right: 8%; top: calc(100% - 6px); height: 40px; z-index: -2; pointer-events: none; }
+.cloud-snow .snow-flake { top: 0; }
+
+.bottom-line.bottom-line {
   margin: 1.4rem 0 1.2rem; padding: 1.1rem 1.3rem .3rem;
-  border: 1px solid var(--gold); border-radius: 14px;
-  background: linear-gradient(135deg, rgba(179, 38, 30, .35), rgba(8, 38, 20, .72));
+  border: 0; border-radius: 26px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(179, 38, 30, .38), rgba(179, 38, 30, .08) 100%);
 }
 .bottom-line p { font-size: 1.05rem; color: #fff; }
 
 /* ==========================================================
    GREETING + QUIZ
    ========================================================== */
-#wish, #quiz { padding: clamp(1.2rem, 4vw, 2.2rem); border-radius: 20px; border: 1.5px solid var(--panel-edge); }
+#wish, #quiz { padding: clamp(1.2rem, 4vw, 2.2rem); border-radius: 30px; border: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(8, 38, 20, .62) 0%, rgba(8, 38, 20, .4) 75%, rgba(8, 38, 20, .2) 100%); }
 
-#wish {
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--panel), var(--panel)) padding-box,
-    conic-gradient(from var(--glow-angle), #ff3b3b, #ffd66b, #4dff88, #5ab0ff, #c77dff, #ff3b3b) border-box;
-  animation: glow-spin 9s linear infinite;
-  box-shadow:
-    calc(cos(var(--glow-angle)) * 14px) calc(sin(var(--glow-angle)) * 14px) 30px -8px rgba(255, 59, 59, .5),
-    calc(cos(calc(var(--glow-angle) + 180deg)) * 14px) calc(sin(calc(var(--glow-angle) + 180deg)) * 14px) 30px -8px rgba(77, 255, 136, .45);
-}
 #wish h2, #quiz h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); color: #fff; margin-bottom: .3em; }
 .section-intro { color: #cfe6d6; max-width: 56ch; }
 
@@ -391,11 +419,28 @@ details.more[open] .more-closed { display: none; }
   100% { transform: translateY(36px) scale(1.8, .4); opacity: 0; }
 }
 .snow-mound {
-  position: absolute; left: 3%; right: 3%; top: -9px; height: 14px; border-radius: 14px 14px 6px 6px;
-  background: linear-gradient(#fff, #e3eef7);
-  box-shadow: 0 2px 8px rgba(255, 255, 255, .5);
+  position: absolute; left: 3%; right: 3%; top: -14px; height: 18px;
+  background:
+    radial-gradient(ellipse 22px 11px at 5% 100%, #fff 97%, #0000),
+    radial-gradient(ellipse 38px 17px at 17% 100%, #f6fbff 97%, #0000),
+    radial-gradient(ellipse 26px 12px at 31% 100%, #fff 97%, #0000),
+    radial-gradient(ellipse 44px 18px at 46% 100%, #f4f9ff 97%, #0000),
+    radial-gradient(ellipse 24px 10px at 60% 100%, #fff 97%, #0000),
+    radial-gradient(ellipse 36px 15px at 73% 100%, #f6fbff 97%, #0000),
+    radial-gradient(ellipse 28px 13px at 87% 100%, #fff 97%, #0000),
+    radial-gradient(ellipse 20px 9px at 97% 100%, #f4f9ff 97%, #0000),
+    linear-gradient(#e6f0f9, #dce9f5) bottom / 100% 5px no-repeat;
+  filter: drop-shadow(0 -1px 3px rgba(255, 255, 255, .55)) drop-shadow(0 2px 2px rgba(0, 0, 0, .25));
   transform-origin: bottom center;
   animation: mound-melt 12s ease-in-out infinite;
+}
+.snow-cap.small .snow-mound { left: 5%; right: 5%; top: -11px; height: 14px; transform: scale(.85); }
+.snow-cap.small .snow-mound { animation-name: mound-melt-small; }
+@keyframes mound-melt-small {
+  0%   { transform: scale(.85, 0); opacity: 0; }
+  35%  { transform: scale(.85, .9); opacity: 1; }
+  60%  { transform: scale(.85, .9); opacity: 1; }
+  100% { transform: scale(.85, 0); opacity: 0; }
 }
 @keyframes mound-melt {
   0%   { transform: scaleY(0); opacity: 0; }
@@ -434,3 +479,5 @@ details.more[open] .more-closed { display: none; }
   .gift-fx span { top: 2rem; }
   .snow-cap { display: none; }
 }
+
+#story > .dyk { max-width: 440px; margin-left: auto; margin-right: auto; }
