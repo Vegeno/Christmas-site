@@ -482,3 +482,8 @@ details.more[open] .more-closed { display: none; }
 }
 
 #story > .dyk { max-width: 440px; margin-left: auto; margin-right: auto; }
+
+/* ---------- Same look in every mode: ignore forced dark / high-contrast colour overrides ---------- */
+@media (forced-colors: active) {
+  html, body, *, *::before, *::after { forced-color-adjust: none; }
+}
